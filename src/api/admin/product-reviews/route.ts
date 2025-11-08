@@ -10,15 +10,12 @@ export const GET = async (
   const query = req.scope.resolve("query");
 
   const { data: product_reviews, metadata = { count: 0, skip: 0, take: 0 } } =
-    await query.graph(
-      {
-        entity: "product_review",
-        fields: req.queryConfig.fields,
-        filters: req.filterableFields,
-        pagination: req.queryConfig.pagination,
-      },
-      { cache: { enable: true } }
-    );
+    await query.graph({
+      entity: "product_review",
+      fields: req.queryConfig.fields,
+      filters: req.filterableFields,
+      pagination: req.queryConfig.pagination,
+    });
 
   res.status(200).json({
     product_reviews,

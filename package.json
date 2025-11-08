@@ -1,6 +1,6 @@
 {
   "name": "@anubus298/medusa-product-reviews",
-  "version": "2.11.3",
+  "version": "0.5.0",
   "description": "reviews .",
   "publishConfig": {
     "access": "public"
@@ -62,12 +62,12 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependencies": {
-    "@medusajs/admin-sdk": "2.11.2",
-    "@medusajs/cli": "2.11.2",
-    "@medusajs/framework": "2.11.2",
-    "@medusajs/icons": "2.11.2",
-    "@medusajs/medusa": "2.11.2",
-    "@medusajs/test-utils": "2.11.2",
+    "@medusajs/admin-sdk": ">=2.11.0",
+    "@medusajs/cli": ">=2.11.0",
+    "@medusajs/framework": ">=2.11.0",
+    "@medusajs/icons": ">=2.11.0",
+    "@medusajs/medusa": ">=2.11.0",
+    "@medusajs/test-utils": ">=2.11.0",
     "@medusajs/ui": "^4.0.26",
     "@lambdacurry/medusa-plugins-sdk": "^0.0.5"
   },

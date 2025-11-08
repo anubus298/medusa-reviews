@@ -21,28 +21,25 @@ export const POST = async (
 
   const createdReviewIds = productReviews.map((review) => review.id);
 
-  const { data: product_reviews } = await query.graph(
-    {
-      entity: "product_review",
-      fields: [
-        "id",
-        "status",
-        "product_id",
-        "rating",
-        "name",
-        "content",
-        "created_at",
-        "updated_at",
-        "response.*",
-        "images.*",
-        "product.*",
-      ],
-      filters: {
-        id: createdReviewIds,
-      },
+  const { data: product_reviews } = await query.graph({
+    entity: "product_review",
+    fields: [
+      "id",
+      "status",
+      "product_id",
+      "rating",
+      "name",
+      "content",
+      "created_at",
+      "updated_at",
+      "response.*",
+      "images.*",
+      "product.*",
+    ],
+    filters: {
+      id: createdReviewIds,
     },
-    { cache: { enable: true } }
-  );
+  });
 
   res.status(201).json({
     product_reviews,
