@@ -11,9 +11,8 @@ import { Plus, Trash } from "@medusajs/icons";
 import { useAdminBulkCreateProductReviewsMutation } from "../hooks/product-review";
 import { AdminOrderLineItem } from "@medusajs/framework/types";
 import { useForm, useFieldArray } from "react-hook-form";
+import { z } from "@medusajs/framework/zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-
 const imageSchema = z.object({
   url: z.string().url("Invalid URL format"),
 });
@@ -72,7 +71,7 @@ export const CreateProductReviewDialog = ({
           .array(
             reviewFormSchema.extend({
               product_id: z.string().min(1, "Please select a product"),
-            })
+            }),
           )
           .min(1, "At least one review is required"),
       });
@@ -122,7 +121,7 @@ export const CreateProductReviewDialog = ({
             description: error?.message || "Failed to create reviews",
           });
         },
-      }
+      },
     );
   };
 
@@ -410,7 +409,7 @@ const ReviewFormField = ({
               size="small"
               onClick={() => {
                 const input = document.getElementById(
-                  `image_url_input_${index}`
+                  `image_url_input_${index}`,
                 ) as HTMLInputElement;
                 if (input.value.trim()) {
                   appendImage({ url: input.value });

@@ -3,7 +3,7 @@ import {
   validateAndTransformQuery,
 } from "@medusajs/framework/http";
 import { createOperatorMap } from "@medusajs/medusa/api/utils/validators";
-import { z } from "zod";
+import { z } from "@medusajs/framework/zod";
 import { paginationSchema } from "../../utils/schemas";
 
 const statuses = z.enum(["pending", "approved", "rejected"] as const);

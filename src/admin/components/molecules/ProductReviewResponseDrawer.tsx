@@ -1,21 +1,21 @@
-import type { AdminProductReview } from '@lambdacurry/medusa-plugins-sdk';
-import { Button, Label, Text, Textarea } from '@medusajs/ui';
-import { useForm } from 'react-hook-form';
+import type { AdminProductReview } from "@lambdacurry/medusa-plugins-sdk";
+import { Button, Label, Text, Textarea } from "@medusajs/ui";
+import { useForm } from "react-hook-form";
 // import { zodResolver } from '@hookform/resolvers';
-import * as z from 'zod';
 
-import { Drawer } from '@medusajs/ui';
+import { Drawer } from "@medusajs/ui";
 import {
   useAdminCreateProductReviewResponseMutation,
   useAdminUpdateProductReviewResponseMutation,
-} from '../hooks/product-review';
+} from "../hooks/product-review";
+import { z } from "@medusajs/framework/zod";
 
 const schema = z.object({
   content: z
     .string()
     .min(1)
     .refine((val) => val.trim().split(/\s+/).length >= 1, {
-      message: 'Response must contain at least one word',
+      message: "Response must contain at least one word",
     }),
 });
 
@@ -25,15 +25,21 @@ export const ProductReviewResponseDrawer = ({
   review,
   open,
   setOpen,
-}: { review: AdminProductReview | null; open: boolean; setOpen: (open: boolean) => void }) => {
-  const title = review?.response ? 'Edit Response' : 'Add Response';
+}: {
+  review: AdminProductReview | null;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+}) => {
+  const title = review?.response ? "Edit Response" : "Add Response";
 
-  const { mutate: createResponse } = useAdminCreateProductReviewResponseMutation(review?.id ?? '');
-  const { mutate: updateResponse } = useAdminUpdateProductReviewResponseMutation(review?.id ?? '');
+  const { mutate: createResponse } =
+    useAdminCreateProductReviewResponseMutation(review?.id ?? "");
+  const { mutate: updateResponse } =
+    useAdminUpdateProductReviewResponseMutation(review?.id ?? "");
 
   const form = useForm<FormValues>({
     defaultValues: {
-      content: review?.response?.content ?? '',
+      content: review?.response?.content ?? "",
     },
     // resolver: zodResolver(schema),
   });
@@ -57,10 +63,17 @@ export const ProductReviewResponseDrawer = ({
         </Drawer.Header>
 
         <Drawer.Body className="p-4">
-          <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
+          <form
+            onSubmit={form.handleSubmit(onSubmit)}
+            className="flex flex-col gap-4"
+          >
             <div className="flex flex-col gap-2">
               <Label className="font-medium">Response</Label>
-              <Textarea placeholder="Write your response..." rows={4} {...form.register('content')} />
+              <Textarea
+                placeholder="Write your response..."
+                rows={4}
+                {...form.register("content")}
+              />
               {form.formState.errors.content && (
                 <Text className="text-red-500" size="small">
                   {form.formState.errors.content.message}

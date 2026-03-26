@@ -3,7 +3,7 @@ import {
   validateAndTransformQuery,
 } from "@medusajs/framework";
 import { createOperatorMap } from "@medusajs/medusa/api/utils/validators";
-import { z } from "zod";
+import { z } from "@medusajs/framework/zod";
 import { paginationSchema } from "../../utils/schemas";
 
 export const listStoreProductReviewStatsQuerySchema = paginationSchema.extend({
